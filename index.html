@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tika Lodge</title>
+<meta name="theme-color" content="#14402f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Tika Lodge">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/svg+xml" href="icon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: warm, festive, family-silly: a cabin week at Christmas
+   IDEA: a carved-wood ski-lodge signboard and guest book
+   PICTURE: snowy Colorado night, log cabin with glowing windows, a cream golden retriever in a Santa hat
+   COLOUR+TYPE: pine green, cranberry, retriever cream, log brown; Alfa Slab One signs + Nunito
+   LAYOUT: phone-first single column, sticky sign header, bottom tab bar, paper cards */
+:root{color-scheme:light dark;--bg:light-dark(#f3ead9,#0c1d18);--paper:light-dark(#fffaf0,#15302a);--ink:light-dark(#221d17,#f4ecdc);--mute:light-dark(#6f6356,#b9ad98);--line:light-dark(#e4d6bc,#2a4a40);--field:light-dark(#fff,#0f241f);--pine:#14402f;--pine2:#1f5a43;--berry:#b3262f;--wood:#7b4a2b;--gold:#e3c690;--cream:#f8f0e1}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:"Alfa Slab One",Georgia,serif;font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--berry);outline-offset:2px}
+.hide{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head><body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="dog" viewBox="0 0 100 110">
+<path d="M70 86c18 2 26-10 24-22" stroke="#e8cf9f" stroke-width="9" fill="none" stroke-linecap="round"/>
+<ellipse cx="50" cy="78" rx="25" ry="24" fill="#f2e2c0"/>
+<ellipse cx="50" cy="72" rx="14" ry="17" fill="#fbf3e2"/>
+<rect x="38" y="84" width="9" height="20" rx="4.5" fill="#f2e2c0"/><rect x="53" y="84" width="9" height="20" rx="4.5" fill="#f2e2c0"/>
+<ellipse cx="42.5" cy="104" rx="7" ry="4" fill="#fbf3e2"/><ellipse cx="57.5" cy="104" rx="7" ry="4" fill="#fbf3e2"/>
+<ellipse cx="32" cy="46" rx="8" ry="15" fill="#e3c690" transform="rotate(18 32 46)"/><ellipse cx="68" cy="46" rx="8" ry="15" fill="#e3c690" transform="rotate(-18 68 46)"/>
+<circle cx="50" cy="42" r="19" fill="#f2e2c0"/>
+<ellipse cx="50" cy="51" rx="10.5" ry="8" fill="#fbf3e2"/>
+<ellipse cx="50" cy="47" rx="4.2" ry="3.2" fill="#2b1d14"/>
+<path d="M50 50v4m-5 1c3 3 7 3 10 0" stroke="#2b1d14" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+<circle cx="43" cy="38" r="2.4" fill="#2b1d14"/><circle cx="57" cy="38" r="2.4" fill="#2b1d14"/>
+<path d="M30 62c12 6 28 6 40 0l1 6c-13 6-29 6-42 0z" fill="#b3262f"/><path d="M60 66l6 14-7 1-4-13z" fill="#911d25"/>
+<path d="M33 30c4-16 26-22 36-6l-36 6z" fill="#b3262f"/><path d="M68 24c8-4 14 0 16 8" stroke="#b3262f" stroke-width="6" fill="none" stroke-linecap="round"/>
+<rect x="30" y="27" width="40" height="7" rx="3.5" fill="#fff" transform="rotate(-8 50 30)"/><circle cx="85" cy="34" r="5" fill="#fff"/>
+</symbol>
+<symbol id="pine" viewBox="0 0 40 64">
+<rect x="17" y="52" width="6" height="12" fill="#4d2f1c"/>
+<path d="M20 2 6 24h7L3 40h8L0 56h40L29 40h8L27 24h7z" fill="#1d4d3a"/>
+<path d="M20 2 12 15l5-2 3 3 3-3 5 2zM10 27l3-3 3 2 4-3 4 3 3-2 3 3-3-5H13zM6 43l4-3 4 2 6-3 6 3 4-2 4 3-3-4H9z" fill="#f4f7f6"/>
+</symbol>
+</defs></svg>
+
+<section id="login">
+<style>
+#login{min-height:100dvh;background:linear-gradient(#0d2a22 0%,#17402f 50%,#24543f 100%);color:var(--cream);display:flex;flex-direction:column;align-items:center;padding:calc(env(safe-area-inset-top) + 18px) 16px calc(env(safe-area-inset-bottom) + 30px);position:relative;overflow:hidden}
+.snow{position:absolute;inset:-200px 0 0;pointer-events:none;background-image:radial-gradient(2.5px 2.5px at 20px 30px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 90px 120px,#fff 50%,transparent 51%),radial-gradient(3px 3px at 150px 60px,#fff 50%,transparent 51%),radial-gradient(2px 2px at 60px 170px,#fff 50%,transparent 51%),radial-gradient(2.5px 2.5px at 180px 150px,#fff 50%,transparent 51%);background-size:200px 200px;opacity:.75;animation:fall 14s linear infinite}
+.snow.b{background-size:300px 300px;opacity:.45;animation-duration:22s}
+@keyframes fall{to{transform:translateY(200px)}}
+.scene{width:min(560px,100%);aspect-ratio:4/3;display:block;position:relative;-webkit-mask-image:radial-gradient(ellipse 62% 70% at 50% 48%,#000 72%,transparent 100%);mask-image:radial-gradient(ellipse 62% 70% at 50% 48%,#000 72%,transparent 100%)}
+#login h1{font-size:clamp(40px,11vw,60px);color:var(--cream);text-shadow:0 3px 0 #0a1f18;margin-top:-6px;position:relative}
+.dates{font-weight:800;letter-spacing:.02em;color:var(--gold);margin:6px 0 20px;position:relative}
+.who{font-size:20px;font-weight:800;margin:0 0 14px;position:relative}
+.orns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px 10px;width:min(560px,100%);position:relative}
+@media(max-width:460px){.orns{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.orn{background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:6px;padding:4px;color:var(--cream);font-weight:800;font-size:15px;border-radius:14px}
+.orn i{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font:24px "Alfa Slab One",serif;font-style:normal;color:#fff;position:relative;box-shadow:inset -8px -10px 0 rgba(0,0,0,.18),inset 6px 6px 0 rgba(255,255,255,.18);transition:transform .2s}
+.orn i::before{content:"";position:absolute;top:-8px;width:16px;height:10px;background:#c9b27a;border-radius:3px}
+.orn:hover i,.orn:focus-visible i{transform:rotate(-8deg) scale(1.06)}
+</style>
+<div class="snow"></div><div class="snow b"></div>
+<svg class="scene" viewBox="0 0 400 300" role="img" aria-label="A snowy log cabin at night with a cream golden retriever in a Santa hat">
+<circle cx="330" cy="48" r="17" fill="#f8f0e1"/><circle cx="337" cy="43" r="15" fill="#123a2d" opacity=".25"/>
+<g fill="#fff"><circle cx="40" cy="30" r="1.4"/><circle cx="110" cy="18" r="1"/><circle cx="200" cy="40" r="1.3"/><circle cx="270" cy="22" r="1"/><circle cx="375" cy="90" r="1.2"/><circle cx="20" cy="95" r="1"/></g>
+<path d="M0 170 70 92l40 38 56-66 70 78 52-50 112 92v40H0z" fill="#3d6b5d"/>
+<path d="M70 92l-14 16 10-2 6 6 8-8 8 4zM166 64l-18 22 12-3 8 7 9-9 9 4zM288 92l-14 14 9-2 6 5 7-6 8 3z" fill="#eef4f1"/>
+<path d="M0 200 90 140l60 40 80-56 90 66 80-40v60H0z" fill="#2c5446"/>
+<path d="M230 124l-20 14 10-1 8 6 8-6 12 2z" fill="#eef4f1"/>
+<path d="M0 232c60-14 140-18 200-14s140 2 200-10v92H0z" fill="#eef3f1"/>
+<use href="#pine" x="6" y="170" width="40" height="64"/><use href="#pine" x="40" y="186" width="30" height="48"/><use href="#pine" x="352" y="176" width="38" height="60"/>
+<g>
+<path d="M100 236h150v-56H100z" fill="#7b4a2b"/>
+<g stroke="#5a3520" stroke-width="2.5"><path d="M100 190h150M100 200h150M100 210h150M100 220h150M100 230h150"/></g>
+<g fill="#93603b"><circle cx="100" cy="185" r="4.5"/><circle cx="100" cy="195" r="4.5"/><circle cx="100" cy="205" r="4.5"/><circle cx="100" cy="215" r="4.5"/><circle cx="100" cy="225" r="4.5"/><circle cx="250" cy="185" r="4.5"/><circle cx="250" cy="195" r="4.5"/><circle cx="250" cy="205" r="4.5"/><circle cx="250" cy="215" r="4.5"/><circle cx="250" cy="225" r="4.5"/></g>
+<rect x="212" y="128" width="16" height="34" fill="#6b6460"/><path d="M220 122c-8-10 6-14 0-24 10 6 6 14 12 18" stroke="#d6dedb" stroke-width="5" fill="none" opacity=".6" stroke-linecap="round"/>
+<path d="M88 184 175 132l87 52z" fill="#4a2c1a"/><path d="M86 184 175 128l89 56-10 2-79-48-79 48z" fill="#f4f7f6"/>
+<g><circle cx="105" cy="182" r="2.6" fill="#ff5a5f"/><circle cx="122" cy="172" r="2.6" fill="#ffd26a"/><circle cx="139" cy="162" r="2.6" fill="#6be3a4"/><circle cx="156" cy="152" r="2.6" fill="#ff5a5f"/><circle cx="175" cy="140" r="2.6" fill="#ffd26a"/><circle cx="194" cy="152" r="2.6" fill="#6be3a4"/><circle cx="211" cy="162" r="2.6" fill="#ff5a5f"/><circle cx="228" cy="172" r="2.6" fill="#ffd26a"/><circle cx="245" cy="182" r="2.6" fill="#6be3a4"/></g>
+<rect x="114" y="196" width="28" height="22" rx="2" fill="#ffd77a"/><rect x="208" y="196" width="28" height="22" rx="2" fill="#ffd77a"/>
+<path d="M128 196v22M114 207h28M222 196v22M208 207h28" stroke="#7b4a2b" stroke-width="2.5"/>
+<rect x="161" y="196" width="28" height="40" rx="3" fill="#4a2c1a"/>
+<circle cx="175" cy="208" r="8" fill="none" stroke="#1f5a43" stroke-width="5"/><path d="M171 214l4-3 4 3" fill="#b3262f" stroke="#b3262f" stroke-width="2"/>
+<rect x="258" y="176" width="5" height="62" rx="2" fill="#b3262f" transform="rotate(8 260 207)"/><rect x="265" y="176" width="5" height="62" rx="2" fill="#b3262f" transform="rotate(8 267 207)"/>
+<rect x="76" y="180" width="14" height="58" rx="7" fill="#e3c690" transform="rotate(-8 83 209)"/>
+</g>
+<ellipse cx="318" cy="268" rx="30" ry="6" fill="#c9d6d2"/>
+<use href="#dog" x="282" y="190" width="72" height="80"/>
+</svg>
+<h1>Tika Lodge</h1>
+<p class="dates">Christmas at the cabin · Dec 19–26</p>
+<p class="who">Who's at the lodge?</p>
+<div class="orns" id="orns"></div>
+<form id="gate" class="hide" style="position:relative;width:min(420px,100%);display:grid;gap:10px;text-align:center">
+<p style="margin:0">Open the link the family shared, or paste the trip code here.</p>
+<input type="text" id="gateIn" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="Trip code" aria-label="Trip code" style="width:100%;font-size:16px;padding:12px;border-radius:12px;border:0">
+<button class="btn" style="background:#b3262f;color:#fff;border:0;border-radius:12px;min-height:46px;font-weight:800">Let me in</button></form>
+</section>
+
+<section id="app" class="hide">
+<style>
+#app{min-height:100dvh;padding-bottom:calc(86px + env(safe-area-inset-bottom))}
+.top{position:sticky;top:0;z-index:5;background:var(--pine);color:var(--cream);display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top) + 8px) max(4vw,14px) 8px;border-bottom:4px solid var(--wood)}
+.top h1{font-size:22px;flex:1}
+.me{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.1);border:0;border-radius:999px;padding:5px 14px 5px 5px;min-height:44px;color:var(--cream);font-weight:800;font-size:15px}
+.dot{width:32px;height:32px;border-radius:50%;display:inline-grid;place-items:center;font-weight:800;color:#fff;font-size:14px;flex:none}
+#status{background:var(--gold);color:#2b1d14;font-weight:700;font-size:14px;padding:8px max(4vw,14px)}
+main{max-width:720px;margin:0 auto;padding:18px max(4vw,14px)}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:16px}
+.card h2{font-size:24px;margin-bottom:4px}.card h3{font-size:18px;margin-bottom:8px}
+.sub{color:var(--mute);font-size:15px;margin:0 0 14px}
+.btn{background:var(--berry);color:#fff;border:0;border-radius:12px;padding:10px 18px;min-height:44px;font-weight:800}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn:disabled{opacity:.5;cursor:default}
+input[type=text],textarea,select{width:100%;font-size:16px;padding:11px 12px;border:2px solid var(--line);border-radius:12px;background:var(--field)}
+textarea{min-height:90px;resize:vertical}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.seg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:16px}
+@media(max-width:560px){.seg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.seg button{border:0;background:none;border-radius:10px;min-height:44px;font-weight:800;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--pine);color:var(--cream)}
+nav.tabs{position:fixed;bottom:0;left:0;right:0;z-index:6;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--paper);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+nav.tabs button{background:none;border:0;padding:8px 2px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:13px;font-weight:800;color:var(--mute);min-height:60px}
+nav.tabs button[aria-current=true]{color:var(--berry)}
+nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--pine);color:var(--cream);padding:10px 18px;border-radius:999px;font-weight:800;opacity:0;transition:.25s;pointer-events:none;z-index:9;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+<header class="top"><h1>Tika Lodge</h1><button class="me" id="meBtn" aria-label="Switch person"></button></header>
+<div id="status" class="hide" role="status"></div>
+<main>
+
+<div class="view" data-v="home">
+<style>
+.hero{background:var(--pine);color:var(--cream);border-radius:22px;padding:20px;display:grid;grid-template-columns:minmax(0,1fr) 120px;gap:10px;align-items:end;margin-bottom:16px;position:relative;overflow:hidden;border-bottom:6px solid var(--wood)}
+.hero .big{font:clamp(56px,16vw,84px)/1 "Alfa Slab One",serif;color:var(--gold)}
+.hero h2{font-size:24px;margin:6px 0}
+.hero p{margin:0;color:#d9e6df}
+.hero ul{margin:10px 0 0;font-weight:700}.hero .evs time{color:var(--gold)}
+.hero svg{width:120px;height:132px}
+.names{display:flex;flex-wrap:wrap;gap:8px}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}.strip button{padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;background:var(--line)}.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.nm{display:flex;align-items:center;gap:6px;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 4px;font-weight:700;font-size:15px}
+.nm .dot{width:26px;height:26px;font-size:12px}
+.nm.done{border-color:var(--pine2);background:light-dark(#e6f0ea,#1d3d33)}
+.nm.no{opacity:.55}
+.msgs{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:10px;max-height:420px;overflow:auto}
+.msgs li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px}
+.msgs b{font-size:15px}.msgs small{color:var(--mute);font-size:13px;margin-left:6px}
+.msgs p{margin:0;overflow-wrap:anywhere}
+</style>
+<div class="hero"><div id="heroTxt"></div><svg viewBox="0 0 100 110" aria-hidden="true"><use href="#dog"/></svg></div>
+<div class="card" id="nudge"></div>
+<div class="card"><h2>Latest photos</h2><p class="sub">Fresh from everyone's camera roll.</p><div class="strip" id="recent"></div></div>
+<div class="card"><h2>Cabin chatter</h2><p class="sub">One thread for the whole week: rides, plans, trash talk.</p>
+<form id="wallForm" class="row"><input type="text" id="wallIn" maxlength="280" placeholder="Say something to the lodge…" style="flex:1 1 200px" aria-label="Message"><button class="btn">Send</button></form>
+<ul class="msgs" id="wall"></ul></div>
+</div>
+
+<div class="view" data-v="sched">
+<style>
+.day{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;padding:16px 0;border-top:1px dashed var(--line)}
+.day:first-of-type{border-top:0}
+.dd{text-align:center;background:var(--wood);color:var(--cream);border-radius:12px;padding:6px 0;height:max-content}
+.dd b{display:block;font:30px/1 "Alfa Slab One",serif}.dd span{font-size:13px;font-weight:800}
+.day h3{font-size:19px;margin:2px 0 6px}
+.evs{list-style:none;margin:0;padding:0}.evs li{display:grid;grid-template-columns:76px minmax(0,1fr);gap:8px;margin:5px 0}.evs time{font-weight:800;color:var(--berry);white-space:nowrap}
+.day.today .dd{background:var(--berry)}.day.today h3::after{content:" · Today";color:var(--berry);font-family:Nunito,sans-serif;font-weight:800;font-size:15px}
+.day.past{opacity:.6}
+</style>
+<div class="card"><h2>The week at Tika Lodge</h2><p class="sub">Saturday, December 19 to Saturday, December 26</p><div id="days"></div></div>
+</div>
+
+<div class="view" data-v="games">
+<style>
+.gpane{display:none}.gpane.on{display:block}
+.houses{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.house{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--paper);display:flex;flex-direction:column}
+.house img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:var(--line)}
+.house div{padding:10px 12px;display:grid;gap:6px;flex:1}
+.house .by{font-weight:800}.house .cap{color:var(--mute);font-size:15px;margin:0}
+.house .lead{background:var(--gold);color:#2b1d14;font-size:13px;font-weight:800;border-radius:999px;padding:2px 10px;justify-self:start}
+.house .btn{margin-top:auto}
+.house .btn.voted{background:var(--pine2)}
+.mine{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start}
+.mine img{width:120px;aspect-ratio:1;object-fit:cover;border-radius:12px}
+.ph{width:120px;aspect-ratio:1;border-radius:12px;border:2px dashed var(--line);display:grid;place-items:center;color:var(--mute);font-size:13px;text-align:center;padding:8px}
+.upl{position:relative;overflow:hidden;display:inline-flex;align-items:center}
+.upl input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.pq{border-top:1px dashed var(--line);padding:14px 0}.pq:first-child{border-top:0;padding-top:0}
+.pq h3{font-family:Nunito,sans-serif;font-weight:800;font-size:17px;margin-bottom:8px}
+.bars{display:grid;gap:4px;margin-top:10px}
+.bar{display:grid;grid-template-columns:90px minmax(0,1fr) 22px;gap:8px;align-items:center;font-size:14px;font-weight:700}
+.bar i{display:block;height:12px;border-radius:6px;background:var(--berry)}
+.bar span:last-child{text-align:right}
+details summary{cursor:pointer;color:var(--mute);font-size:14px;font-weight:700;margin-top:8px;min-height:32px}
+details p{margin:6px 0 0;font-size:14px}
+.gamebox{position:relative;width:100%;max-width:440px;margin:0 auto;aspect-ratio:3/4;max-height:68vh;border-radius:18px;overflow:hidden;border:4px solid var(--wood);background:#f4f8fa}
+#cv{position:absolute;inset:0;width:100%;height:100%;touch-action:none;display:block}
+.over{position:absolute;inset:0;display:grid;place-content:center;gap:12px;text-align:center;background:rgba(14,40,32,.82);color:var(--cream);padding:20px}
+.over h2{font-size:34px;color:var(--gold)}.over p{margin:0}
+.mode{display:flex;gap:8px;justify-content:center}
+.mode button{border:2px solid var(--gold);background:none;color:var(--cream);border-radius:999px;padding:8px 16px;min-height:44px;font-weight:800}
+.mode button[aria-pressed=true]{background:var(--gold);color:#2b1d14}
+.lb{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.lb li{display:grid;grid-template-columns:28px 32px minmax(0,1fr) auto;gap:8px;align-items:center;font-weight:700}
+.lb li b{font:18px "Alfa Slab One",serif;color:var(--mute)}
+</style>
+<div class="seg" role="group" aria-label="Games"><button data-g="ginger" aria-pressed="true">Gingerbread</button><button data-g="pred" aria-pressed="false">Predictions</button><button data-g="ski" aria-pressed="false">Slope Dash</button><button data-g="gift" aria-pressed="false">White elephant</button></div>
+
+<div class="gpane on" data-g="ginger">
+<div class="card"><h2>Gingerbread showdown</h2><p class="sub">Sunday the 20th. Upload a photo of your house, then vote for your favorite (not your own).</p><div id="myHouse"></div></div>
+<div class="card"><h3>The contenders</h3><div class="houses" id="houses"></div></div>
+</div>
+
+<div class="gpane" data-g="pred">
+<div class="card"><h2>Predictions</h2><p class="sub">Call it before the week starts. Pick one person per question; tallies update as everyone weighs in.</p><div id="preds"></div></div>
+</div>
+
+<div class="gpane" data-g="ski">
+<div class="card"><h2>Slope Dash</h2><p class="sub">Steer the pup down the mountain. Grab cocoa, bones and presents; dodge trees and rocks. Drag, tap either side, or use arrow keys.</p>
+<div class="gamebox"><canvas id="cv" aria-label="Ski game"></canvas>
+<div class="over" id="over"><h2 id="ovT">Slope Dash</h2><p id="ovP">Ski or ride?</p><div class="mode"><button data-m="ski">Skis</button><button data-m="board">Snowboard</button></div><button class="btn" id="goBtn">Drop in</button></div></div>
+</div>
+<div class="card"><h3>Lodge leaderboard</h3><ol class="lb" id="lb"></ol></div>
+</div>
+<div class="gpane" data-g="gift">
+<style>
+.drum{background:var(--pine);color:var(--cream);border-radius:18px;border-bottom:6px solid var(--wood);padding:22px 16px;text-align:center;margin:4px 0 16px}
+.drum small{display:block;font-weight:800;color:var(--gold);font-size:15px}
+.drum b{display:block;font:clamp(34px,10vw,52px)/1.1 "Alfa Slab One",serif;margin-top:6px;min-height:1.1em}
+.who2{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 14px}
+.who2 label{position:relative}.who2 input{position:absolute;opacity:0;inset:0}
+.who2 label>span{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:4px 14px 4px 4px;border:2px solid var(--line);border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;opacity:.5}
+.who2 .dot{width:28px;height:28px;font-size:12px;flex:none}
+.who2 input:checked+span{opacity:1;border-color:var(--pine2)}.who2 input:focus-visible+span{outline:3px solid var(--berry)}
+.order{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.order li{display:grid;grid-template-columns:40px 32px minmax(0,1fr);gap:10px;align-items:center;font-weight:800;padding:6px 0;border-bottom:1px solid var(--line)}
+.order li b{font:22px "Alfa Slab One",serif;color:var(--berry);text-align:center}
+</style>
+<div class="card"><h2>White elephant order</h2><p class="sub">Christmas Eve, 8 PM. Pick who's playing, then draw. The draw is shared, so everyone sees the same official order.</p>
+<p style="font-weight:800;margin:0">Who's playing?</p><div class="who2" id="players"></div>
+<div class="drum" aria-live="polite"><small id="drumL">Ready when you are</small><b id="drumN">?</b></div>
+<button class="btn" id="drawBtn">Draw the order</button>
+</div>
+<div class="card"><h3>The official order</h3><p class="sub" id="drawInfo">No draw yet.</p><ol class="order" id="order"></ol></div>
+</div>
+</div>
+
+<div class="view" data-v="pack">
+<style>
+.prog{height:14px;border-radius:7px;background:var(--line);overflow:hidden;margin:6px 0 4px}.prog i{display:block;height:100%;background:var(--pine2);transition:width .3s}
+.pcat{margin-top:16px}.pcat h3{font-size:18px;margin-bottom:6px}
+.chk{display:flex;align-items:center;gap:12px;min-height:44px;padding:4px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.chk input{width:22px;height:22px;accent-color:var(--berry);flex:none}
+.chk.on span{text-decoration:line-through;color:var(--mute)}
+.chk .x{margin-left:auto;background:none;border:0;color:var(--mute);min-width:44px;min-height:40px;font-size:20px}
+</style>
+<div class="card"><h2>Packing list</h2><p class="sub">Your own checklist. It's 9,000+ feet up there: think layers, sunscreen and water.</p>
+<div class="prog"><i id="progBar"></i></div><p class="sub" id="progTxt" style="margin:0"></p>
+<div id="packList"></div>
+<form id="packForm" class="row" style="margin-top:16px"><input type="text" id="packIn" maxlength="80" placeholder="Add your own item" style="flex:1 1 200px" aria-label="New item"><button class="btn">Add</button></form>
+</div>
+</div>
+
+<div class="view" data-v="photos">
+<style>
+.ptop{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.filters{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin-top:12px}
+.filters button{flex:none;border:2px solid var(--line);background:none;border-radius:999px;padding:6px 14px;min-height:40px;font-weight:800;font-size:14px}
+.filters button[aria-pressed=true]{background:var(--pine);border-color:var(--pine);color:var(--cream)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
+@media(max-width:460px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}}
+.grid button{position:relative;padding:0;border:0;border-radius:10px;overflow:hidden;aspect-ratio:1;background:var(--line)}
+.grid img{width:100%;height:100%;object-fit:cover;display:block}
+.grid .who{position:absolute;left:6px;bottom:6px}.grid .who .dot{width:24px;height:24px;font-size:11px;box-shadow:0 0 0 2px #fff}
+#box{position:fixed;inset:0;z-index:20;background:rgba(8,20,16,.94);color:var(--cream);display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:calc(env(safe-area-inset-top) + 10px) 12px calc(env(safe-area-inset-bottom) + 12px)}
+#box .bar2{display:flex;gap:8px;align-items:center;justify-content:space-between}
+#box img{width:100%;height:100%;object-fit:contain;display:block}
+#box .ic{background:rgba(255,255,255,.12);border:0;color:var(--cream);border-radius:12px;min-width:44px;min-height:44px;font-weight:800;padding:0 14px}
+#box p{margin:8px 0;text-align:center}
+#prog2{font-weight:700;font-size:14px}
+</style>
+<div class="card"><div class="ptop"><div><h2>Trip photos</h2><p class="sub" id="pcount" style="margin:0">Everyone's photos from the week, in one place.</p></div>
+<div class="row"><span class="btn upl">Add photos<input type="file" id="photoFiles" accept="image/*" multiple aria-label="Add photos"></span><button class="btn hide" id="saveRoll">Save all to camera roll</button><button class="btn alt" id="dlAll">Download zip</button></div></div>
+<p id="prog2" class="hide"></p>
+<div class="filters" id="pfilt"></div>
+<div class="grid" id="pgrid"></div></div>
+</div>
+
+</main>
+<nav class="tabs" aria-label="Sections">
+<button data-v="home"><svg viewBox="0 0 24 24"><path d="M3 11 12 3l9 8M5 10v10h14V10M10 20v-6h4v6"/></svg>Lodge</button>
+<button data-v="sched"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Schedule</button>
+<button data-v="games"><svg viewBox="0 0 24 24"><path d="M12 2v20M3 7l18 10M21 7 3 17M9 3l3 3 3-3M9 21l3-3 3 3"/></svg>Games</button>
+<button data-v="pack"><svg viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0v12a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M9 4V3h6v1M9 14h6v4H9z"/></svg>Packing</button>
+<button data-v="photos"><svg viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>Photos</button>
+</nav>
+<div id="toast" role="status"></div>
+<div id="box" class="hide" role="dialog" aria-modal="true" aria-label="Photo"><div class="bar2"><button class="ic" id="bxClose" aria-label="Close">✕</button><div class="row"><button class="ic" id="bxDl">Download</button><button class="ic hide" id="bxDel">Delete</button></div></div>
+<div style="display:grid;grid-template-columns:44px minmax(0,1fr) 44px;align-items:center;gap:6px;min-height:0"><button class="ic" id="bxPrev" aria-label="Previous">‹</button><img id="bxImg" alt=""><button class="ic" id="bxNext" aria-label="Next">›</button></div>
+<p id="bxCap"></p></div>
+</section>
+
+<script src="config.js"></script>
+<script>
+{
+const NAMES=["Gabby","Justin","Sophia","Taylor","Kelsey","Connor","Brannen","Mackenzie","Kari","Tim"];
+const COLORS=["#b3262f","#1f5a43","#b88a2e","#7b4a2b","#3d6f8f"];
+const col=n=>COLORS[Math.max(0,NAMES.indexOf(n))%COLORS.length];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const isName=n=>NAMES.includes(n);
+const dot=n=>`<span class="dot" style="background:${col(n)}">${esc(String(n)[0])}</span>`;
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+const DAYS=[
+[19,"Sat","Arrivals",["|Arrivals"]],
+[20,"Sun","Gingerbread Sunday",["12 PM|Explore Frisco","3 PM|Gingerbread house competition","5:45 PM|Dinner at Sauce on the Blue"]],
+[21,"Mon","First tracks",["10 AM|Ski lessons at Copper or skiing at Breck/Keystone","5 PM|Cocktails and apps at Silver Crown"]],
+[22,"Tue","Mountain day",["10 AM|Skiing at Breck/Keystone","7 PM|Kids dinner out at Bagalis"]],
+[23,"Wed","Cookie day",["10 AM|Skiing at Breck/Keystone","1 PM|Christmas cookie baking","6 PM|Dinner at Tika Lodge"]],
+[24,"Thu","Christmas Eve",["9 AM|Snowmobiling","2:30 PM|Hot cocoa sleigh ride","6 PM|Christmas Eve dinner at Tika Lodge","8 PM|White elephant gift exchange"]],
+[25,"Fri","Christmas Day",["9 AM|Secret Santa gift exchange","3:15 PM|Snow tubing","6 PM|Christmas dinner at Tika Lodge"]],
+[26,"Sat","Departures",["|Departures"]]];
+const evLi=x=>{const [t,e]=x.split("|");return t?`<li><time>${t}</time><span>${esc(e)}</span></li>`:`<li style="display:block">${esc(e)}</li>`};
+
+const PACK=[
+["On the slopes",["Base layers, top and bottom","Wool ski socks (a few pairs)","Gloves or mittens","Neck gaiter or balaclava","Hand and toe warmers","Sunscreen and SPF lip balm"]],
+["Cabin cozy",["Swimsuit for the hot tub","Christmas pajamas","Slippers","Cozy sweaters and sweats","Snow boots","Warm beanie","Something nice for Christmas dinner"]],
+["Christmas",["Secret Santa gift"]],
+["Essentials",["ID and wallet","Phone charger and power bank","Medications","Toiletries","Lotion (the air is dry up there)","Water bottle (altitude!)","Sunglasses","Cards, games or a book"]]];
+
+const PRED=[["hottub","First one in the hot tub"],["dishes","Spends the most time doing dishes"],["slopes","Most time on the slopes"],["drunk","Drunkest all week"],["wipeout","First to wipe out on the mountain"],["couch","First to fall asleep on the couch"],["glove","Loses a glove, goggles or phone"],["steal","Steals the most in white elephant"],["ginger","Wins the gingerbread competition"],["lost","Gets lost at Breck"],["outfit","Best après-ski outfit"]];
+
+/* ---------- data layer ---------- */
+const COLS=["houses","gvotes","preds","packing","scores","wall","photos","draws"];
+let D={};COLS.forEach(c=>D[c]={});
+const S={mode:"wait",F:null,db:null};
+const CFG=window.TIKA_CONFIG||{},FBV="13.2.0";
+const okKey=k=>typeof k==="string"&&/^[a-z0-9-]{20,80}$/.test(k);
+let KEY=(location.hash.match(/[#&]k=([a-z0-9-]+)/i)||[])[1];KEY=KEY&&KEY.toLowerCase();
+if(okKey(KEY))LS.set("tika-key",KEY);else KEY=LS.get("tika-key",null);if(!okKey(KEY))KEY=null;
+function status(t){const s=$("#status");s.textContent=t;s.classList.toggle("hide",!t)}
+let toastT;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove("on"),2400)}
+const ref=(c,id)=>S.F.doc(S.db,"trips",KEY,c,id);
+const rawSet=(c,id,d)=>d===null?S.F.deleteDoc(ref(c,id)):S.F.setDoc(ref(c,id),d);
+async function rawGet(c,id){const x=await S.F.getDoc(ref(c,id));return x.exists()?x.data():null}
+const Q={};
+function put(c,id,data){
+  if(S.mode==="wait"){toast("Still connecting to the lodge… try again in a moment");return false}
+  D[c]={...D[c]};if(data===null)delete D[c][id];else D[c][id]=data;render();
+  if(S.mode==="local"){try{localStorage.setItem("tika-local",JSON.stringify(D))}catch(e){toast("This device is out of room")}return true}
+  const k=c+"/"+id,st=Q[k]||(Q[k]={busy:false,has:false,next:null});st.next=data;st.has=true;
+  if(!st.busy)flush(c,id,st);return true}
+async function flush(c,id,st){st.busy=true;
+  while(st.has){const d=st.next;st.has=false;
+    try{await rawSet(c,id,d)}catch(e){toast(e&&e.code==="permission-denied"?"The trip code isn't working, so that didn't save":"Couldn't save, check your connection")}}
+  st.busy=false}
+const configured=()=>{const f=CFG.firebase;return f&&typeof f.apiKey==="string"&&f.apiKey&&!/PASTE/.test(f.apiKey)};
+async function startData(){
+  if(!configured()){S.mode="local";Object.assign(D,LS.get("tika-local",{}));status("Shared saving isn't set up yet, so changes stay on this phone. See step 3 of the setup guide (README).");render();return}
+  if(!KEY)return;
+  const t=setTimeout(()=>status("Connecting to the lodge…"),8000);
+  try{const [A,F]=await Promise.all([import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-app.js`),import(`https://www.gstatic.com/firebasejs/${FBV}/firebase-firestore.js`)]);
+    S.F=F;const app=A.initializeApp(CFG.firebase);try{S.db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){S.db=F.getFirestore(app)}}catch(e){clearTimeout(t);status("Couldn't load the app's data. Check your connection and reopen it.");return}
+  S.mode="db";let waiting=COLS.length;
+  COLS.forEach(c=>{let first=true;
+    S.F.onSnapshot(S.F.collection(S.db,"trips",KEY,c),s=>{
+      if(first&&!s.metadata.fromCache){first=false;if(--waiting===0){clearTimeout(t);status("")}}
+      const o={};s.docs.forEach(d=>{const v=d.data();if(v&&(isName(d.id)||c==="wall"||c==="photos"||(c==="draws"&&d.id==="elephant")))o[d.id]=v});D[c]=o;render()},
+    e=>{clearTimeout(t);status(e&&e.code==="permission-denied"?"That trip code doesn't work. Open the exact link the family shared.":"Couldn't reach the shared data right now.")})});
+}
+function gateCheck(){const need=configured()&&!KEY;$("#gate").classList.toggle("hide",!need);$("#orns").classList.toggle("hide",need);$(".who").classList.toggle("hide",need);return need}
+$("#gate").addEventListener("submit",e=>{e.preventDefault();const k=$("#gateIn").value.trim().toLowerCase().replace(/^.*[#&]k=/,"");
+  if(!okKey(k)){toast("That code doesn't look right");return}KEY=k;LS.set("tika-key",k);gateCheck();startData()});
+
+/* ---------- login & nav ---------- */
+let me=LS.get("tika-me",null);if(!isName(me))me=null;
+let view=LS.get("tika-view","home"),game="ginger";
+$("#orns").innerHTML=NAMES.map(n=>`<button class="orn" data-n="${n}"><i style="background:${col(n)}">${n[0]}</i>${n}</button>`).join("");
+$("#orns").addEventListener("click",e=>{const b=e.target.closest(".orn");if(!b)return;me=b.dataset.n;LS.set("tika-me",me);enter()});
+$("#meBtn").addEventListener("click",()=>{stopGame();me=null;LS.set("tika-me",null);$("#app").classList.add("hide");$("#login").classList.remove("hide");scrollTo(0,0)});
+function enter(){$("#login").classList.add("hide");$("#app").classList.remove("hide");$("#meBtn").innerHTML=dot(me)+esc(me)+" · switch";show(view);scrollTo(0,0)}
+function show(v){if(!$(`.view[data-v="${v}"]`))v="home";view=v;LS.set("tika-view",v);
+  $$(".view").forEach(e=>e.classList.toggle("hide",e.dataset.v!==v));
+  $$("nav.tabs button").forEach(b=>b.setAttribute("aria-current",b.dataset.v===v));
+  if(v!=="games")stopGame();render()}
+$("nav.tabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b){show(b.dataset.v);scrollTo(0,0)}});
+$(".seg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;game=b.dataset.g;
+  $$(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));$$(".gpane").forEach(p=>p.classList.toggle("on",p.dataset.g===game));if(game!=="ski")stopGame();render()});
+function paint(el,html){const a=document.activeElement;if(a&&el.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName))return;el.innerHTML=html}
+document.addEventListener("focusout",()=>setTimeout(()=>{if(me)render()},0));
+
+/* ---------- dates ---------- */
+const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate());
+const dayOf=d=>new Date(2026,11,d);
+const untilStart=Math.round((dayOf(19)-today)/864e5),dayIdx=DAYS.findIndex(x=>dayOf(x[0]).getTime()===today.getTime());
+
+function render(){if(!me)return;
+  if(view==="home")renderHome();else if(view==="sched")renderSched();else if(view==="pack")renderPack();else if(view==="photos")renderPhotos()
+  else if(view==="games"){if(game==="ginger")renderGinger();else if(game==="pred")renderPreds();else if(game==="gift")renderGift();else renderLB()}}
+
+function renderHome(){
+  let h;
+  if(dayIdx>=0){const d=DAYS[dayIdx];h=`<div class="big">Day ${dayIdx+1}</div><h2>${d[2]} at the lodge</h2><ul class="evs">${d[3].map(evLi).join("")}</ul>`}
+  else if(untilStart>0){const n=DAYS[1];h=`<div class="big">${untilStart}</div><h2>${untilStart===1?"sleep":"sleeps"} until Tika Lodge</h2><p>Arrivals Saturday, December 19. Sunday kicks off with exploring Frisco, the gingerbread competition and dinner at Sauce on the Blue.</p>`}
+  else h=`<div class="big">Merry</div><h2>That's a wrap on Tika Lodge</h2><p>Thanks for a wonderful week. Same time next year?</p>`;
+  $("#heroTxt").innerHTML=h;
+  $("#nudge").innerHTML=`<h2>Tika Lodge is so soon!</h2><p class="sub">Make your predictions before the week starts, check your packing list, and add photos as the trip happens.</p><div class="row"><button class="btn" data-go="games" data-g2="pred">Make predictions</button><button class="btn alt" data-go="pack">Packing list</button></div>`;
+  const rec=photoList().slice(0,8);
+  $("#recent").innerHTML=rec.length?rec.map(p=>`<button data-pid="${esc(p.id)}" aria-label="Photo by ${esc(p.who)}"><img src="${esc(thumbOf(p))}" alt="" loading="lazy"></button>`).join(""):`<p class="sub" style="grid-column:1/-1;margin:0">No photos yet. Snap the drive up!</p>`;
+  const msgs=Object.values(D.wall).filter(m=>m&&isName(m.who)&&typeof m.text==="string").sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,60);
+  $("#wall").innerHTML=msgs.length?msgs.map(m=>`<li>${dot(m.who)}<div><b>${esc(m.who)}</b><small>${esc(ago(m.t))}</small><p>${esc(m.text)}</p></div></li>`).join(""):`<li style="display:block;color:var(--mute)">No messages yet. Start the thread!</li>`}
+function ago(t){const s=(Date.now()-t)/1000;if(!(s>=0))return"";if(s<60)return"just now";if(s<3600)return Math.floor(s/60)+"m ago";if(s<86400)return Math.floor(s/3600)+"h ago";return new Date(t).toLocaleDateString(undefined,{month:"short",day:"numeric"})}
+$("#recent").addEventListener("click",e=>{const b=e.target.closest("[data-pid]");if(b)openBox(b.dataset.pid,photoList())});
+$("#nudge").addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;if(b.dataset.g2){game=b.dataset.g2;$$(".seg button").forEach(x=>x.setAttribute("aria-pressed",x.dataset.g===game));$$(".gpane").forEach(p=>p.classList.toggle("on",p.dataset.g===game))}show(b.dataset.go);scrollTo(0,0)});
+$("#wallForm").addEventListener("submit",e=>{e.preventDefault();const t=$("#wallIn").value.trim().slice(0,280);if(!t)return;
+  const id=Date.now().toString(36)+Math.random().toString(36).slice(2,6);if(put("wall",id,{who:me,text:t,t:Date.now()}))$("#wallIn").value=""});
+
+function renderSched(){$("#days").innerHTML=DAYS.map((d,i)=>{const dt=dayOf(d[0]),cls=dt.getTime()===today.getTime()?"today":dt<today?"past":"";
+  return`<div class="day ${cls}"><div class="dd"><span>${d[1]}</span><b>${d[0]}</b><span>Dec</span></div><div><h3>${d[2]}</h3><ul class="evs">${d[3].map(evLi).join("")}</ul></div></div>`}).join("")}
+
+/* ---------- packing ---------- */
+function myPack(){const p=D.packing[me]||{};return{checked:{...(p.checked||{})},custom:Array.isArray(p.custom)?p.custom.filter(x=>x&&typeof x.text==="string"):[]}}
+function renderPack(){const p=myPack();let tot=0,done=0;
+  const cats=PACK.map((c,ci)=>`<div class="pcat"><h3>${c[0]}</h3>${c[1].map((it,ii)=>{const id="p-"+it.toLowerCase().replace(/[^a-z0-9]+/g,"-"),on=!!p.checked[id];tot++;if(on)done++;
+    return`<label class="chk ${on?"on":""}"><input type="checkbox" data-id="${id}" ${on?"checked":""}><span>${esc(it)}</span></label>`}).join("")}</div>`).join("");
+  const cust=p.custom.length?`<div class="pcat"><h3>My extras</h3>${p.custom.map(c=>{const on=!!p.checked[c.id];tot++;if(on)done++;
+    return`<label class="chk ${on?"on":""}"><input type="checkbox" data-id="${esc(c.id)}" ${on?"checked":""}><span>${esc(c.text)}</span><button type="button" class="x" data-del="${esc(c.id)}" aria-label="Remove">×</button></label>`}).join("")}</div>`:"";
+  $("#packList").innerHTML=cats+cust;$("#progBar").style.width=(tot?done/tot*100:0)+"%";$("#progTxt").textContent=`${done} of ${tot} packed`+(done===tot&&tot?" · ready to roll!":"")}
+$("#packList").addEventListener("change",e=>{const id=e.target.dataset.id;if(!id)return;const p=myPack();if(e.target.checked)p.checked[id]=true;else delete p.checked[id];put("packing",me,p)});
+$("#packList").addEventListener("click",e=>{const id=e.target.dataset?.del;if(!id)return;e.preventDefault();const p=myPack();p.custom=p.custom.filter(c=>c.id!==id);delete p.checked[id];put("packing",me,p)});
+$("#packForm").addEventListener("submit",e=>{e.preventDefault();const t=$("#packIn").value.trim().slice(0,80);if(!t)return;const p=myPack();p.custom.push({id:"c"+Date.now().toString(36),text:t});if(put("packing",me,p))$("#packIn").value=""});
+
+/* ---------- photos ---------- */
+const isData=x=>typeof x==="string"&&x.startsWith("data:image/");
+const thumbOf=p=>isData(p.th)?p.th:"";
+function photoList(){return Object.entries(D.photos).map(([id,p])=>({...p,id})).filter(p=>p&&isName(p.who)&&thumbOf(p)).sort((a,b)=>(b.t||0)-(a.t||0))}
+let pfilt="all",boxList=[],boxI=0;
+const canShareFiles=(()=>{try{return!!navigator.canShare&&navigator.canShare({files:[new File(["x"],"t.jpg",{type:"image/jpeg"})]})}catch(e){return false}})();
+function renderPhotos(){const all=photoList(),list=pfilt==="all"?all:all.filter(p=>p.who===pfilt),by={};all.forEach(p=>by[p.who]=(by[p.who]||0)+1);
+  $("#pcount").textContent=all.length?`${all.length} photo${all.length===1?"":"s"} from ${Object.keys(by).length} ${Object.keys(by).length===1?"person":"people"}`:"Everyone's photos from the week, in one place.";
+  $("#pfilt").innerHTML=[["all",`Everyone (${all.length})`],...NAMES.filter(n=>by[n]).map(n=>[n,`${n} (${by[n]})`])].map(([k,l])=>`<button data-f="${k}" aria-pressed="${k===pfilt}">${l}</button>`).join("");
+  $("#dlAll").disabled=!list.length||rollBusy;$("#dlAll").textContent="Download zip";
+  $("#saveRoll").classList.toggle("hide",!canShareFiles);if(!roll)$("#saveRoll").textContent=pfilt==="all"?"Save all to camera roll":`Save ${pfilt}'s to camera roll`;$("#saveRoll").disabled=!list.length||rollBusy;
+  $("#pgrid").innerHTML=list.length?list.map(p=>`<button data-pid="${esc(p.id)}" aria-label="Photo by ${esc(p.who)}"><img src="${esc(thumbOf(p))}" alt="" loading="lazy"><span class="who">${dot(p.who)}</span></button>`).join(""):`<p class="sub" style="grid-column:1/-1">No photos yet. Tap Add photos to share the first one.</p>`}
+$("#pfilt").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){pfilt=b.dataset.f;roll=null;renderPhotos()}});
+$("#pgrid").addEventListener("click",e=>{const b=e.target.closest("[data-pid]");if(b){const all=photoList();openBox(b.dataset.pid,pfilt==="all"?all:all.filter(p=>p.who===pfilt))}});
+function openBox(id,list){boxList=list;boxI=Math.max(0,list.findIndex(p=>p.id===id));$("#box").classList.remove("hide");paintBox()}
+const fullCache=new Map();
+async function fullFile(p){if(fullCache.has(p.id))return fullCache.get(p.id);
+  let url=null;if(S.mode==="db"){const d=await rawGet("photoFull",p.id);if(d&&isData(d.img))url=d.img}
+  const f=dataToFile(url||p.th,fileName(p));fullCache.set(p.id,f);return f}
+function dataToFile(u,name){const [h,b]=u.split(","),type=(h.match(/data:([^;]+)/)||[])[1]||"image/jpeg",bin=atob(b),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new File([a],name,{type})}
+const stamp=p=>{const d=new Date(p.t||0);return`${d.getMonth()+1}-${String(d.getDate()).padStart(2,"0")}`};
+const fileName=p=>`Tika Lodge ${p.who} ${stamp(p)} ${String(p.id).slice(-4)}.jpg`;
+let boxFile=null,boxUrl=null;
+function paintBox(){const p=boxList[boxI];if(!p)return closeBox();$("#bxImg").src=thumbOf(p);$("#bxImg").alt="Photo by "+p.who;boxFile=null;
+  $("#bxCap").textContent=`${p.who} · ${new Date(p.t||0).toLocaleDateString(undefined,{weekday:"short",month:"short",day:"numeric"})} · ${boxI+1} of ${boxList.length}`;
+  $("#bxDel").classList.toggle("hide",p.who!==me);$("#bxDl").disabled=true;$("#bxDl").textContent="Loading…";
+  fullFile(p).then(f=>{if(boxList[boxI]!==p)return;boxFile=f;if(boxUrl)URL.revokeObjectURL(boxUrl);boxUrl=URL.createObjectURL(f);$("#bxImg").src=boxUrl;$("#bxDl").disabled=false;$("#bxDl").textContent=canShareFiles?"Save photo":"Download"}).catch(()=>{$("#bxDl").textContent="Couldn't load"})}
+function closeBox(){$("#box").classList.add("hide");$("#bxImg").removeAttribute("src")}
+$("#bxClose").onclick=closeBox;$("#bxPrev").onclick=()=>{boxI=(boxI-1+boxList.length)%boxList.length;paintBox()};$("#bxNext").onclick=()=>{boxI=(boxI+1)%boxList.length;paintBox()};
+addEventListener("keydown",e=>{if($("#box").classList.contains("hide"))return;if(e.key==="Escape")closeBox();if(e.key==="ArrowLeft")$("#bxPrev").click();if(e.key==="ArrowRight")$("#bxNext").click()});
+$("#bxDel").onclick=()=>{const p=boxList[boxI];if(!p||p.who!==me)return;if($("#bxDel").dataset.sure!=="1"){$("#bxDel").dataset.sure="1";$("#bxDel").textContent="Tap again to delete";return}
+  $("#bxDel").dataset.sure="";$("#bxDel").textContent="Delete";if(put("photos",p.id,null)){if(S.mode==="db")rawSet("photoFull",p.id,null).catch(()=>{});boxList.splice(boxI,1);if(boxI>=boxList.length)boxI=0;toast("Photo deleted");boxList.length?paintBox():closeBox()}};
+function downloadBlob(b,name){const a=document.createElement("a"),u=URL.createObjectURL(b);a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),8000)}
+$("#bxDl").onclick=async()=>{if(!boxFile)return;try{if(canShareFiles)await navigator.share({files:[boxFile]});else downloadBlob(boxFile,boxFile.name)}catch(e){if(e&&e.name!=="AbortError")downloadBlob(boxFile,boxFile.name)}};
+let JSZipP=null;function loadZip(){return JSZipP||(JSZipP=new Promise((res,rej)=>{const sc=document.createElement("script");sc.src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js";sc.onload=()=>res(window.JSZip);sc.onerror=()=>{JSZipP=null;rej()};document.head.appendChild(sc)}))}
+async function gather(list,pr){const out=[];let done=0;for(const p of list){try{out.push(await fullFile(p))}catch(e){}pr.textContent=`Gathering photos: ${++done} of ${list.length}`}return out}
+$("#dlAll").addEventListener("click",async()=>{const all=photoList(),list=pfilt==="all"?all:all.filter(p=>p.who===pfilt);if(!list.length)return;
+  const pr=$("#prog2"),btn=$("#dlAll");btn.disabled=true;pr.classList.remove("hide");
+  try{pr.textContent="Getting ready…";const JSZip=await loadZip(),zip=new JSZip();
+    const files=await gather(list,pr);files.forEach((f,i)=>zip.file(`${list[i]?.who||"photos"}/${f.name}`,f));
+    pr.textContent="Zipping…";const blob=await zip.generateAsync({type:"blob",compression:"STORE"});
+    downloadBlob(blob,pfilt==="all"?"Tika Lodge photos.zip":`Tika Lodge ${pfilt} photos.zip`);toast(files.length<list.length?`${list.length-files.length} photo(s) couldn't be included`:"Zip downloaded!")}
+  catch(e){toast("Download didn't finish. Try again")}finally{btn.disabled=false;pr.classList.add("hide")}});
+let roll=null,rollBusy=false;const BATCH=20;
+$("#saveRoll").addEventListener("click",async()=>{const btn=$("#saveRoll"),pr=$("#prog2");
+  if(roll&&roll.files.length){const part=roll.files.slice(0,BATCH);
+    try{await navigator.share({files:part});roll.files=roll.files.slice(BATCH);roll.saved+=part.length}catch(e){if(e&&e.name!=="AbortError"){toast("Couldn't open the save menu");roll=null;renderPhotos();return}}
+    if(roll.files.length){btn.textContent=`Save next ${Math.min(BATCH,roll.files.length)} (${roll.saved} done)`}else{toast(`${roll.saved} photos saved`);roll=null;renderPhotos()}return}
+  const all=photoList(),list=pfilt==="all"?all:all.filter(p=>p.who===pfilt);if(!list.length)return;
+  rollBusy=true;btn.disabled=true;pr.classList.remove("hide");
+  const files=await gather(list,pr);rollBusy=false;btn.disabled=false;pr.classList.add("hide");
+  if(!files.length){toast("Couldn't load the photos");return}
+  roll={files,saved:0};btn.textContent=`Ready! Tap to save ${Math.min(BATCH,files.length)} photo${files.length===1?"":"s"}`;toast("Tap the button again, then choose Save Images")});
+$("#photoFiles").addEventListener("change",async e=>{const files=[...e.target.files].filter(f=>f.type.startsWith("image/")||!f.type);e.target.value="";if(!files.length)return;
+  if(S.mode==="wait"){put("photos","x",null);return}
+  const pr=$("#prog2");pr.classList.remove("hide");let ok=0;
+  for(let i=0;i<files.length;i++){pr.textContent=`Uploading ${i+1} of ${files.length}…`;const f=files[i];
+    try{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);let doc;
+      const th=await fitData(f,360,.68,45000);
+      if(S.mode==="db"){const full=await fitData(f,2048,.86,950000);await rawSet("photoFull",id,{img:full,who:me,t:Date.now()});fullCache.delete(id)}
+      if(put("photos",id,{who:me,th,t:Date.now()}))ok++}catch(err){}}
+  pr.classList.add("hide");toast(ok===files.length?`${ok} photo${ok===1?"":"s"} shared!`:`${ok} of ${files.length} uploaded. Try the others again`)});
+
+/* ---------- gingerbread ---------- */
+const imgSrc=h=>h&&typeof h.img==="string"&&h.img.startsWith("data:image/")?h.img:"";
+function renderGinger(){const mine=D.houses[me],src=imgSrc(mine);
+  paint($("#myHouse"),`<div class="mine">${src?`<img src="${esc(src)}" alt="Your gingerbread house">`:`<div class="ph">No photo yet</div>`}<div style="display:grid;gap:10px">
+  <input type="text" id="cap" maxlength="80" placeholder="Name your house (e.g. Candy Cane Chalet)" value="${esc(mine?.cap||"")}" aria-label="House name">
+  <div class="row"><span class="btn upl">${src?"Replace photo":"Upload photo"}<input type="file" id="houseFile" accept="image/*" aria-label="Upload gingerbread photo"></span>${src?`<button class="btn alt" id="capSave">Save name</button>`:""}</div></div></div>`);
+  const votes={};Object.entries(D.gvotes).forEach(([v,x])=>{if(x&&isName(x.pick))votes[x.pick]=(votes[x.pick]||0)+1});
+  const myVote=D.gvotes[me]?.pick,list=NAMES.filter(n=>imgSrc(D.houses[n])),top=Math.max(0,...list.map(n=>votes[n]||0));
+  $("#houses").innerHTML=list.length?list.map(n=>{const h=D.houses[n],v=votes[n]||0;
+    return`<div class="house"><img src="${esc(imgSrc(h))}" alt="${esc(n)}'s gingerbread house" loading="lazy"><div>${v&&v===top?`<span class="lead">Leading</span>`:""}<span class="by">${esc(h.cap||n+"'s house")}</span><p class="cap">by ${n} · ${v} vote${v===1?"":"s"}</p>
+    ${n===me?`<button class="btn alt" disabled>Your house</button>`:`<button class="btn ${myVote===n?"voted":""}" data-vote="${n}">${myVote===n?"Your vote ✓":"Vote"}</button>`}</div></div>`}).join(""):`<p class="sub">No houses yet. Be the first to upload!</p>`}
+$("#houses").addEventListener("click",e=>{const b=e.target.closest("[data-vote]");if(!b)return;const n=b.dataset.vote;put("gvotes",me,D.gvotes[me]?.pick===n?null:{pick:n,t:Date.now()})});
+$("#myHouse").addEventListener("click",e=>{if(e.target.id==="capSave"){const h=D.houses[me];if(h)put("houses",me,{...h,cap:$("#cap").value.trim().slice(0,80)})&&toast("Saved")}});
+$("#myHouse").addEventListener("change",async e=>{if(e.target.id!=="houseFile"||!e.target.files[0])return;
+  if(S.mode==="wait"){put("houses",me,null);return}
+  const cap=$("#cap").value.trim().slice(0,80);toast("Uploading…");
+  try{let doc;
+    doc={img:await fitData(e.target.files[0],1000,.78,300000),cap,t:Date.now()};
+    if(put("houses",me,doc))toast("House uploaded!")}catch(err){toast("That photo didn't upload. Try a JPG or PNG")}});
+async function fitData(f,max,q,limit){let m=max,qq=q;for(let i=0;i<8;i++){const u=(await shrink(f,m,qq)).canvas.toDataURL("image/jpeg",qq);if(u.length<=limit)return u;if(qq>.6)qq-=.08;else m=Math.round(m*.8)}throw new Error("too big")}
+function shrink(file,max,q){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),img=new Image();
+  img.onload=()=>{const s=Math.min(1,max/Math.max(img.naturalWidth,img.naturalHeight)),c=document.createElement("canvas");c.width=Math.round(img.naturalWidth*s);c.height=Math.round(img.naturalHeight*s);
+    c.getContext("2d").drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?res({blob:b,canvas:c}):rej(),"image/jpeg",q)};img.onerror=rej;img.src=u})}
+
+/* ---------- predictions ---------- */
+function renderPreds(){const mine=D.preds[me]?.picks||{};
+  paint($("#preds"),PRED.map(([id,l])=>{const t={},who=[];Object.entries(D.preds).forEach(([v,x])=>{const p=x?.picks?.[id];if(isName(p)){t[p]=(t[p]||0)+1;who.push(`${v} → ${p}`)}});
+    const rows=Object.entries(t).sort((a,b)=>b[1]-a[1]),mx=rows[0]?.[1]||1;
+    return`<div class="pq"><h3>${l}</h3><select data-q="${id}" aria-label="${l}"><option value="">Pick someone…</option>${NAMES.map(n=>`<option ${mine[id]===n?"selected":""}>${n}</option>`).join("")}</select>
+    ${rows.length?`<div class="bars">${rows.slice(0,4).map(([n,c])=>`<div class="bar"><span>${n}</span><span><i style="width:${c/mx*100}%;background:${col(n)}"></i></span><span>${c}</span></div>`).join("")}</div><details><summary>See who picked who (${who.length})</summary><p>${esc(who.join(" · "))}</p></details>`:""}</div>`}).join(""))}
+$("#preds").addEventListener("change",e=>{const q=e.target.dataset.q;if(!q)return;const picks={...(D.preds[me]?.picks||{})};if(e.target.value)picks[q]=e.target.value;else delete picks[q];
+  e.target.blur();put("preds",me,{picks,t:Date.now()})});
+
+/* ---------- white elephant ---------- */
+let playing=new Set(LS.get("tika-players",NAMES).filter(isName)),drawing=false,sure=false;
+function officialOrder(){const d=D.draws.elephant;return d&&Array.isArray(d.order)?d.order.filter(isName):[]}
+function renderGift(){
+  paint($("#players"),NAMES.map(n=>`<label><input type="checkbox" value="${n}" ${playing.has(n)?"checked":""}><span>${dot(n)}${n}</span></label>`).join(""));
+  if(drawing)return;const o=officialOrder(),d=D.draws.elephant;
+  $("#drawBtn").textContent=sure?"Tap again to redraw":o.length?"Redraw the order":"Draw the order";
+  $("#drawInfo").textContent=o.length?`Drawn by ${isName(d.by)?d.by:"someone"} on ${new Date(d.t||0).toLocaleString(undefined,{month:"short",day:"numeric",hour:"numeric",minute:"2-digit"})}. Person 1 opens or picks first.`:"No draw yet.";
+  $("#order").innerHTML=o.map((n,i)=>`<li><b>${i+1}</b>${dot(n)}<span>${n}</span></li>`).join("");
+  if(o.length){$("#drumL").textContent="Goes first";$("#drumN").textContent=o[0]}}
+$("#players").addEventListener("change",e=>{const v=e.target.value;if(!isName(v))return;e.target.checked?playing.add(v):playing.delete(v);LS.set("tika-players",[...playing])});
+$("#drawBtn").addEventListener("click",()=>{if(drawing)return;const list=NAMES.filter(n=>playing.has(n));
+  if(list.length<2){toast("Pick at least two players");return}
+  if(officialOrder().length&&!sure){sure=true;renderGift();setTimeout(()=>{sure=false;if(!drawing)renderGift()},4000);return}
+  sure=false;if(S.mode==="wait"){put("draws","elephant",null);return}
+  const order=[...list];for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]]}
+  drawing=true;$("#drawBtn").disabled=true;$("#order").innerHTML="";$("#drawInfo").textContent="Drawing…";
+  const fast=matchMedia("(prefers-reduced-motion: reduce)").matches;let k=0;
+  const next=()=>{if(k>=order.length){drawing=false;$("#drawBtn").disabled=false;$("#drumL").textContent="Goes first";$("#drumN").textContent=order[0];
+      put("draws","elephant",{order,by:me,t:Date.now()});toast("Order drawn!");renderGift();return}
+    $("#drumL").textContent=`Picking #${k+1}…`;const left=order.slice(k);let f=0;
+    const spin=setInterval(()=>{$("#drumN").textContent=left[Math.floor(Math.random()*left.length)];if(++f>=(fast?1:12)){clearInterval(spin);
+      $("#drumN").textContent=order[k];$("#order").insertAdjacentHTML("beforeend",`<li><b>${k+1}</b>${dot(order[k])}<span>${order[k]}</span></li>`);k++;setTimeout(next,fast?0:450)}},70)};
+  next()});
+
+/* ---------- Slope Dash ---------- */
+const cv=$("#cv"),ctx=cv.getContext("2d");
+const G={on:false,mode:LS.get("tika-board","ski")};
+function setMode(m){G.mode=m;LS.set("tika-board",m);$$(".mode button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m===m))}setMode(G.mode==="board"?"board":"ski");
+$(".mode").addEventListener("click",e=>{const b=e.target.closest("button");if(b)setMode(b.dataset.m)});
+$("#goBtn").addEventListener("click",startGame);
+function size(){const r=cv.getBoundingClientRect(),dpr=Math.min(2,devicePixelRatio||1);G.W=r.width;G.H=r.height;cv.width=r.width*dpr;cv.height=r.height*dpr;ctx.setTransform(dpr,0,0,dpr,0,0)}
+function startGame(){size();Object.assign(G,{on:true,x:G.W/2,tx:G.W/2,py:G.H*.26,speed:170,dist:0,bonus:0,score:0,objs:[],trail:[],pops:[],spawn:60,last:0,left:false,right:false,t:0});
+  $("#over").classList.add("hide");cancelAnimationFrame(G.raf);G.raf=requestAnimationFrame(step)}
+function stopGame(){if(!G.on)return;G.on=false;cancelAnimationFrame(G.raf);$("#ovT").textContent="Slope Dash";$("#ovP").textContent="Ski or ride?";$("#goBtn").textContent="Drop in";$("#over").classList.remove("hide")}
+const KINDS=[["tree",.5,14],["rock",.13,11],["mug",.14,11,25],["bone",.13,11,15],["gift",.1,12,50]];
+function spawn(){let r=Math.random(),k=KINDS[0];for(const x of KINDS){if(r<x[1]){k=x;break}r-=x[1]}G.objs.push({k:k[0],r:k[2],v:k[3]||0,x:20+Math.random()*(G.W-40),y:G.H+30,s:.85+Math.random()*.4})}
+function step(ts){if(!G.on)return;const dt=G.last?Math.min(.05,(ts-G.last)/1000):0;G.last=ts;G.t+=dt;
+  G.speed=Math.min(560,G.speed+8*dt);G.dist+=G.speed*dt;
+  const k=(G.right?1:0)-(G.left?1:0);if(k)G.tx=Math.max(16,Math.min(G.W-16,G.tx+k*360*dt));
+  const vx=(G.tx-G.x)*7;G.x+=vx*dt;G.vx=vx;
+  G.spawn-=G.speed*dt;if(G.spawn<=0){spawn();G.spawn=Math.max(38,95-G.speed/10)+Math.random()*70}
+  const mv=G.speed*dt;G.objs.forEach(o=>o.y-=mv);G.trail.forEach(p=>p.y-=mv);G.pops.forEach(p=>{p.y-=mv*.4;p.a-=dt*1.4});
+  G.trail.push({x:G.x,y:G.py});if(G.trail.length>60)G.trail.shift();
+  G.objs=G.objs.filter(o=>o.y>-50&&!o.dead);G.pops=G.pops.filter(p=>p.a>0);
+  for(const o of G.objs){const dx=o.x-G.x,dy=(o.k==="tree"?o.y+10*o.s:o.y)-G.py;if(dx*dx+dy*dy<(o.r*o.s+12)**2){
+    if(o.v){o.dead=true;G.bonus+=o.v;G.pops.push({x:o.x,y:o.y,a:1,t:"+"+o.v})}else{draw();return crash()}}}
+  G.score=Math.floor(G.dist/14)+G.bonus;draw();G.raf=requestAnimationFrame(step)}
+function crash(){G.on=false;const best=D.scores[me]?.best||0,s=G.score;
+  if(s>best&&put("scores",me,{best:s,mode:G.mode,t:Date.now()}));
+  $("#ovT").textContent=s>best?"New best!":"Wipeout!";$("#ovP").textContent=`${s} points`+(s>best?"":` · your best is ${best}`);$("#goBtn").textContent="Ride again";$("#over").classList.remove("hide");renderLB()}
+function draw(){const W=G.W,H=G.H;ctx.fillStyle="#f4f8fa";ctx.fillRect(0,0,W,H);
+  ctx.strokeStyle="#e3ecf1";ctx.lineWidth=2;for(let i=0;i<6;i++){const y=((i*90-G.dist*.5)%540+540)%540;ctx.beginPath();ctx.moveTo(0,y);ctx.quadraticCurveTo(W/2,y+30,W,y);ctx.stroke()}
+  ctx.strokeStyle="#cfdde6";ctx.lineWidth=G.mode==="ski"?2:7;
+  [-5,5].slice(0,G.mode==="ski"?2:1).forEach(off=>{ctx.beginPath();G.trail.forEach((p,i)=>i?ctx.lineTo(p.x+(G.mode==="ski"?off:0),p.y):ctx.moveTo(p.x+(G.mode==="ski"?off:0),p.y));ctx.stroke()});
+  G.objs.filter(o=>o.y<G.py).forEach(drawObj);drawPup();G.objs.filter(o=>o.y>=G.py).forEach(drawObj);
+  ctx.textAlign="center";ctx.font="800 16px Nunito,sans-serif";G.pops.forEach(p=>{ctx.globalAlpha=Math.max(0,p.a);ctx.fillStyle="#b3262f";ctx.fillText(p.t,p.x,p.y-14)});ctx.globalAlpha=1;
+  ctx.fillStyle="rgba(20,64,47,.88)";ctx.beginPath();ctx.roundRect(10,10,110,34,10);ctx.fill();ctx.fillStyle="#f8f0e1";ctx.textAlign="left";ctx.font="18px 'Alfa Slab One',serif";ctx.fillText(G.score,22,34)}
+function drawObj(o){ctx.save();ctx.translate(o.x,o.y);ctx.scale(o.s,o.s);
+  if(o.k==="tree"){ctx.fillStyle="rgba(0,40,60,.12)";ctx.beginPath();ctx.ellipse(4,22,14,5,0,0,7);ctx.fill();ctx.fillStyle="#4d2f1c";ctx.fillRect(-3,12,6,10);
+    [[-26,0,16],[-12,8,13],[0,14,10]].forEach(([y,_,w],i)=>{ctx.fillStyle=i%2?"#1f5a43":"#174a37";ctx.beginPath();ctx.moveTo(0,y-6);ctx.lineTo(-w-4,y+18);ctx.lineTo(w+4,y+18);ctx.fill()});
+    ctx.fillStyle="#fff";ctx.beginPath();ctx.moveTo(0,-32);ctx.lineTo(-6,-22);ctx.lineTo(6,-22);ctx.fill()}
+  else if(o.k==="rock"){ctx.fillStyle="#7d858b";ctx.beginPath();ctx.ellipse(0,2,14,9,0,0,7);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(-2,-3,10,4,0,0,7);ctx.fill()}
+  else if(o.k==="mug"){ctx.strokeStyle="#b3262f";ctx.lineWidth=3;ctx.beginPath();ctx.arc(9,0,5,-1.4,1.4);ctx.stroke();ctx.fillStyle="#b3262f";ctx.beginPath();ctx.roundRect(-9,-9,18,19,4);ctx.fill();ctx.fillStyle="#6b3b1f";ctx.beginPath();ctx.ellipse(0,-8,8,3,0,0,7);ctx.fill();ctx.fillStyle="#fff";ctx.fillRect(-5,-12,5,4);ctx.fillRect(1,-11,4,4)}
+  else if(o.k==="bone"){ctx.fillStyle="#f3e6c8";ctx.strokeStyle="#b78f55";ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(-9,-3,18,6,3);[[-10,-3],[-10,3],[10,-3],[10,3]].forEach(([x,y])=>{ctx.moveTo(x+4,y);ctx.arc(x,y,4,0,7)});ctx.fill();ctx.stroke()}
+  else{ctx.fillStyle="#b3262f";ctx.fillRect(-10,-8,20,18);ctx.fillStyle="#e3c690";ctx.fillRect(-2,-8,4,18);ctx.fillRect(-10,-1,20,4);ctx.beginPath();ctx.ellipse(-4,-11,4,3,.5,0,7);ctx.ellipse(4,-11,4,3,-.5,0,7);ctx.fill()}
+  ctx.restore()}
+function drawPup(){ctx.save();ctx.translate(G.x,G.py);ctx.rotate(Math.max(-.5,Math.min(.5,(G.vx||0)*.004)));ctx.scale(1.35,1.35);
+  ctx.fillStyle="rgba(0,40,60,.15)";ctx.beginPath();ctx.ellipse(3,6,18,8,0,0,7);ctx.fill();
+  if(G.mode==="ski"){ctx.fillStyle="#b3262f";ctx.beginPath();ctx.roundRect(-11,-24,5,44,3);ctx.roundRect(6,-24,5,44,3);ctx.fill()}
+  else{ctx.fillStyle="#1f5a43";ctx.beginPath();ctx.roundRect(-24,-6,48,13,7);ctx.fill();ctx.fillStyle="#e3c690";ctx.fillRect(-4,-6,8,13)}
+  const wag=Math.sin(G.t*14)*.5;ctx.save();ctx.translate(0,-14);ctx.rotate(wag);ctx.fillStyle="#e8cf9f";ctx.beginPath();ctx.ellipse(0,-8,4,9,0,0,7);ctx.fill();ctx.restore();
+  ctx.fillStyle="#f2e2c0";ctx.beginPath();ctx.ellipse(0,-2,11,15,0,0,7);ctx.fill();
+  ctx.fillStyle="#b3262f";ctx.fillRect(-10,6,20,4);
+  ctx.fillStyle="#e3c690";ctx.beginPath();ctx.ellipse(-10,15,4,8,.4,0,7);ctx.ellipse(10,15,4,8,-.4,0,7);ctx.fill();
+  ctx.fillStyle="#f2e2c0";ctx.beginPath();ctx.arc(0,15,9,0,7);ctx.fill();ctx.fillStyle="#fbf3e2";ctx.beginPath();ctx.ellipse(0,20,5,4,0,0,7);ctx.fill();
+  ctx.fillStyle="#2b1d14";ctx.beginPath();ctx.arc(0,22,2.2,0,7);ctx.arc(-3.5,13,1.4,0,7);ctx.arc(3.5,13,1.4,0,7);ctx.fill();
+  ctx.fillStyle="#b3262f";ctx.beginPath();ctx.moveTo(-8,10);ctx.lineTo(8,10);ctx.lineTo(0,1);ctx.fill();ctx.fillStyle="#fff";ctx.beginPath();ctx.arc(0,2,2.5,0,7);ctx.fill();ctx.fillRect(-8,9,16,3);
+  ctx.restore()}
+cv.addEventListener("pointerdown",e=>{if(!G.on)return;cv.setPointerCapture?.(e.pointerId);G.drag=true;aim(e)});
+cv.addEventListener("pointermove",e=>{if(G.on&&G.drag)aim(e)});
+["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>G.drag=false));
+function aim(e){const r=cv.getBoundingClientRect();G.tx=Math.max(16,Math.min(G.W-16,e.clientX-r.left))}
+addEventListener("keydown",e=>{if(!G.on)return;if(e.key==="ArrowLeft"){G.left=true;e.preventDefault()}if(e.key==="ArrowRight"){G.right=true;e.preventDefault()}});
+addEventListener("keyup",e=>{if(e.key==="ArrowLeft")G.left=false;if(e.key==="ArrowRight")G.right=false});
+addEventListener("resize",()=>{if(G.on){const ox=G.x/G.W;size();G.x=G.tx=ox*G.W;G.py=G.H*.26}});
+function renderLB(){const rows=NAMES.filter(n=>D.scores[n]&&typeof D.scores[n].best==="number").sort((a,b)=>D.scores[b].best-D.scores[a].best);
+  $("#lb").innerHTML=rows.length?rows.map((n,i)=>`<li><b>${i+1}</b>${dot(n)}<span>${n} <small style="color:var(--mute)">${D.scores[n].mode==="board"?"snowboard":"skis"}</small></span><span>${Math.floor(D.scores[n].best)}</span></li>`).join(""):`<li style="display:block;color:var(--mute)">No runs yet. Set the first record!</li>`}
+
+startData();
+if(me&&!gateCheck())enter();else gateCheck();
+}
+</script>
+</body></html>

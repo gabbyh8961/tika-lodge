@@ -1,0 +1,11 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Everything lives under trips/<trip code>/... and only someone who knows
+    // the long trip code (it's in the shared link) can read or write it.
+    match /trips/{trip}/{coll}/{docId} {
+      allow read, write: if trip.size() >= 20
+        && coll in ['houses','gvotes','preds','packing','scores','wall','photos','photoFull','draws'];
+    }
+  }
+}
