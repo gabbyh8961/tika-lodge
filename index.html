@@ -332,7 +332,7 @@ const DAYS=[
 [20,"Sun","Gingerbread Sunday",["12 PM|Explore Frisco","3 PM|Gingerbread house competition","5:45 PM|Dinner at Sauce on the Blue"]],
 [21,"Mon","First tracks",["10 AM|Ski lessons at Copper or skiing at Breck/Keystone","5 PM|Cocktails and apps at Silver Crown"]],
 [22,"Tue","Mountain day",["10 AM|Skiing at Breck/Keystone","7 PM|Kids dinner out at Bagalis"]],
-[23,"Wed","Cookie day",["10 AM|Skiing at Breck/Keystone","1 PM|Christmas cookie baking","6 PM|Dinner Out"]],
+[23,"Wed","Cookie day",["10 AM|Skiing at Breck/Keystone","1 PM|Christmas cookie baking","6 PM|Dinner out"]],
 [24,"Thu","Christmas Eve",["9 AM|Snowmobiling","2:30 PM|Hot cocoa sleigh ride","6 PM|Christmas Eve dinner at Tika Lodge","8 PM|White elephant gift exchange"]],
 [25,"Fri","Christmas Day",["9 AM|Secret Santa gift exchange","3:15 PM|Snow tubing","6 PM|Christmas dinner at Tika Lodge"]],
 [26,"Sat","Departures",["|Departures"]]];
@@ -379,7 +379,7 @@ async function startData(){
     S.F=F;const app=A.initializeApp(CFG.firebase);try{S.db=F.initializeFirestore(app,{localCache:F.persistentLocalCache({tabManager:F.persistentMultipleTabManager()})})}catch(e){S.db=F.getFirestore(app)}}catch(e){clearTimeout(t);status("Couldn't load the app's data. Check your connection and reopen it.");return}
   S.mode="db";let waiting=COLS.length;
   COLS.forEach(c=>{let first=true;
-    S.F.onSnapshot(S.F.collection(S.db,"trips",KEY,c),s=>{
+    S.F.onSnapshot(S.F.collection(S.db,"trips",KEY,c),{includeMetadataChanges:true},s=>{
       if(first&&!s.metadata.fromCache){first=false;if(--waiting===0){clearTimeout(t);status("")}}
       const o={};s.docs.forEach(d=>{const v=d.data();if(v&&(isName(d.id)||c==="wall"||c==="photos"||(c==="draws"&&d.id==="elephant")))o[d.id]=v});D[c]=o;render()},
     e=>{clearTimeout(t);status(e&&e.code==="permission-denied"?"That trip code doesn't work. Open the exact link the family shared.":"Couldn't reach the shared data right now.")})});
